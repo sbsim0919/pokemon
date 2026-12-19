@@ -499,7 +499,7 @@ body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 14px;
-  padding-top: 22px;
+  padding-top: 4px;
 }
 
 @media (max-width: 1024px) {
@@ -517,12 +517,13 @@ body {
 /* Matches SpecialFeatures_cards from official m6a page */
 .mode-btn {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 2px;
-  padding: 36px 14px 12px;
+  padding: 16px 14px 12px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.85);
   background: rgba(255, 255, 255, 0.38);
@@ -534,14 +535,12 @@ body {
   transition: all 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
 }
 
-/* Floating Card/Pack Thumbnail at Top of Feature Card */
+/* Card/Pack Thumbnail Inside Feature Card */
 .mode-card-thumb {
-  position: absolute;
-  top: -24px;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   width: 44px;
   height: 58px;
+  margin-bottom: 6px;
   border-radius: 6px;
   overflow: hidden;
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
@@ -559,7 +558,7 @@ body {
 
 .mode-btn:hover .mode-card-thumb,
 .mode-btn.active .mode-card-thumb {
-  transform: translateX(-50%) translateY(-4px) scale(1.06);
+  transform: translateY(-2px) scale(1.04);
 }
 
 .mode-num {
@@ -667,6 +666,14 @@ body {
   text-transform: uppercase;
 }
 
+#sidebar-box-kicker {
+  white-space: nowrap;
+  color: #4c1d95;
+  background: rgba(137, 0, 246, 0.14);
+  border-color: rgba(137, 0, 246, 0.35);
+  font-weight: 700;
+}
+
 .quota-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -757,9 +764,11 @@ body {
 
 /* Official Metallic Gold Capsule Button (Exact gradient from m6a BtnCardList_button) */
 .btn-primary,
-.btn-gold-capsule {
+.btn-gold-capsule,
+#btn-open-next-pack,
+#btn-quick-next {
   background: var(--official-gold-grad);
-  color: #222222;
+  color: #111827;
   border: 2px solid #c99710;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -989,8 +998,10 @@ body {
   border: 1.5px dashed rgba(255, 255, 255, 0.72);
   background: rgba(255, 255, 255, 0.06);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 14px;
 }
 
 .official-dashed-card-frame {
@@ -1040,11 +1051,15 @@ body {
 .pack-fallback-art {
   position: relative;
   z-index: 1;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   gap: 10px;
   margin-top: 40px;
+}
+
+.pack-art-img[style*="display: none"] + .pack-fallback-art {
+  display: flex;
 }
 
 .pack-fallback-logo {
@@ -1061,11 +1076,12 @@ body {
 .pack-guarantee-tags {
   position: relative;
   z-index: 4;
-  margin-top: auto;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
   width: 100%;
+  max-width: 280px;
 }
 
 .pack-guarantee-tags span {
@@ -1535,32 +1551,36 @@ body {
 
 .new-badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
+  top: 5px;
+  left: 5px;
   z-index: 12;
-  padding: 3px 8px;
+  padding: 2px 6px;
   border-radius: 999px;
   background: var(--official-purple);
   border: 1.5px solid #ffffff;
   color: #fff;
-  font-size: 10px;
+  font-size: 9.5px;
+  line-height: 1.1;
   font-weight: 800;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
 }
 
 .owned-count-badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 5px;
+  right: 5px;
   z-index: 12;
-  padding: 2px 8px;
+  padding: 2px 6px;
   border-radius: 999px;
   background: var(--official-gold-grad);
   border: 1.5px solid #c99710;
-  color: #222222;
-  font-size: 11px;
+  color: #111827;
+  font-size: 9.5px;
+  line-height: 1.1;
   font-weight: 800;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
 }
 
 /* Box Hits Strip */
@@ -1896,8 +1916,10 @@ body {
   margin-bottom: 18px;
 }
 
-.table-scroll {
+.table-scroll,
+.montecarlo-output {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .rates-table {
@@ -2038,17 +2060,20 @@ body {
 /* Jackpot Toast Banner */
 .jackpot-toast {
   position: fixed;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 136px;
+  right: 20px;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  pointer-events: none;
   z-index: 950;
-  padding: 14px 28px;
+  padding: 12px 22px;
   border-radius: 999px;
   background: var(--official-gold-grad);
   border: 2px solid #ffffff;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  color: #222222;
-  font-size: 14.5px;
+  color: #111827;
+  font-size: 14px;
   font-weight: 900;
   animation: toastSlideUp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
@@ -2056,11 +2081,11 @@ body {
 @keyframes toastSlideUp {
   from {
     opacity: 0;
-    transform: translate(-50%, 24px) scale(0.9);
+    transform: translateY(-12px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -2237,19 +2262,20 @@ body {
 
   .mode-buttons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 8px;
-    padding-top: 18px;
+    gap: 10px 8px;
+    padding-top: 0;
   }
 
   .mode-btn {
-    padding: 28px 8px 10px;
+    padding: 12px 8px 10px;
     border-radius: 14px;
   }
 
   .mode-card-thumb {
-    top: -18px;
-    width: 36px;
-    height: 48px;
+    top: auto;
+    width: 38px;
+    height: 50px;
+    margin-bottom: 4px;
   }
 
   .mode-title {
@@ -2413,6 +2439,10 @@ body {
     transform: scale(0.95);
   }
 
+  .desktop-only-hint {
+    display: none;
+  }
+
   /* Gallery & Analytics Mobile Polish */
   .gallery-controls-card,
   .analytics-card,
@@ -2420,6 +2450,57 @@ body {
   .multi-results-container {
     padding: 14px 12px;
     border-radius: 18px;
+  }
+
+  .gallery-cat-pills {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cat-pill-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .gallery-filters-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gallery-filters-row .search-input {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .gallery-filters-row .filter-select {
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .gallery-filters-row .preview-toggle-label {
+    grid-column: 1 / -1;
+  }
+
+  .table-scroll table,
+  .rates-table,
+  .montecarlo-output table {
+    min-width: 540px;
+  }
+
+  .rates-table th,
+  .rates-table td {
+    padding: 9px 10px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .gallery-grid {
@@ -2461,13 +2542,17 @@ body {
 
   /* Toast Banner Mobile */
   .jackpot-toast {
-    width: calc(100vw - 24px);
-    max-width: 420px;
+    top: 124px;
+    right: 12px;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    max-width: calc(100vw - 24px);
     padding: 10px 14px;
     font-size: 12px;
     border-radius: 16px;
     text-align: center;
-    bottom: 14px;
   }
 }
 </style>
@@ -3421,7 +3506,8 @@ body {
 }
 
 .binder-stage-area.cover-focused {
-  grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+  grid-template-columns: minmax(280px, 420px);
+  justify-content: center;
 }
 
 /* ----------------------------------------------------------------------------
@@ -3876,12 +3962,19 @@ body {
 
 .pocket-number-tag {
   position: absolute;
-  top: 8px;
-  left: 10px;
+  top: 6px;
+  left: 6px;
   font-family: 'Michroma', monospace;
   font-size: 0.62rem;
-  color: rgba(148, 163, 184, 0.55);
-  z-index: 3;
+  font-weight: 800;
+  line-height: 1.1;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: #f8fafc;
+  z-index: 6;
+  pointer-events: none;
 }
 
 /* Card Inside Sleeve */
@@ -4209,6 +4302,23 @@ body {
   box-sizing: border-box;
 }
 
+@media (min-width: 1024px) {
+  .expansion-selector-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .expansion-card-btn {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .expansion-card-thumb {
+    width: 44px;
+    height: 60px;
+  }
+}
+
 .expansion-card-btn {
   appearance: none;
   border: 2px solid rgba(148, 163, 184, 0.32);
@@ -4461,15 +4571,54 @@ body {
     border-radius: 16px;
   }
 
+  .binder-page-nav {
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-binder-page {
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .binder-page-indicator {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
   .binder-pocket-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .binder-pocket-slot {
     min-height: 0;
-    aspect-ratio: 2.5 / 3.5;
-    padding: 6px;
+    aspect-ratio: auto;
+    padding: 5px;
+    gap: 4px;
+  }
+
+  .binder-pocket-card-visual {
+    aspect-ratio: 5 / 7;
+  }
+
+  .binder-pocket-card-name {
+    font-size: 0.68rem;
+  }
+
+  .binder-pocket-actions {
+    gap: 4px;
+  }
+
+  .btn-pocket-zoom,
+  .btn-album-remove {
+    white-space: nowrap;
+    font-size: 11px;
+    padding: 4px 3px;
   }
 
   .album-picker-grid {
@@ -4599,6 +4748,12 @@ body {
   box-shadow: 0 8px 28px rgba(10, 14, 28, 0.28);
   overflow: visible;
   padding-bottom: 0;
+}
+
+.silver-sheet-container {
+  margin-top: 0;
+  border-radius: 0;
+  padding-top: 16px;
 }
 
 .app-header.official-header .official-top-bar {
@@ -4786,9 +4941,15 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
 
 /* Mobile Responsive Sticky GNB & 4-Col Equal Tabs (<= 768px) */
 @media (max-width: 768px) {
+  .silver-sheet-container {
+    margin-top: 0;
+    border-radius: 0;
+    padding-top: 12px;
+  }
+
   .app-header.official-header .official-top-bar {
-    padding: 8px 12px;
-    gap: 8px;
+    padding: 6px 10px;
+    gap: 6px;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -4819,9 +4980,14 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
     gap: 4px;
   }
 
-  .app-header.official-header .header-utility-controls .icon-btn {
-    padding: 5px 8px;
+  .app-header.official-header .header-utility-controls .icon-btn,
+  .app-header.official-header .header-utility-controls .action-btn {
+    min-height: 40px;
+    padding: 6px 10px;
     font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .app-header.official-header .header-kpis {
@@ -4838,7 +5004,7 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
   .gnb-sub-bar {
     flex-direction: column;
     align-items: stretch;
-    padding: 6px 10px 8px;
+    padding: 4px 10px 6px;
     gap: 6px;
   }
 
@@ -4889,18 +5055,20 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
   }
 
   .gnb-trainer-strip .trainer-pill-btn {
-    padding: 4px 8px;
-    font-size: 0.72rem;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.78rem;
   }
 
   /* Vertical scrollable expansion selector on mobile */
   .expansion-selector-grid {
     display: flex;
     flex-direction: column;
-    max-height: 280px;
+    max-height: 340px;
     overflow-y: auto;
     gap: 8px;
     padding-right: 4px;
+    padding-bottom: 10px;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -4914,6 +5082,10 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
   .mode-buttons-compact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  .analytics-mode-buttons {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -5008,9 +5180,13 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
       </section>
 
       <!-- ====================================================================
+           MAIN CONTENT: 4 TAB PANELS
+           ==================================================================== -->
+      <main id="main-content" class="main-tab-panels">
+      <!-- ====================================================================
            TAB 1: PACK & BOX SIMULATOR (박스오픈)
            ==================================================================== -->
-      <main id="tab-simulator" class="tab-panel active">
+      <section id="tab-simulator" class="tab-panel active" role="tabpanel">
         <!-- Compact 2-Mode Selector (01 Box Open / 02 Single Pack) + Shortcut to Analytics -->
         <section class="sim-mode-bar">
           <div class="sim-mode-header-row">
@@ -5127,7 +5303,7 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
                   ⚡ 6장 한눈에 보기 (Skip)
                 </button>
                 <button type="button" id="btn-quick-next" class="action-btn btn-primary btn-sm" style="display: none;">
-                  ⏩ 다음 팩 뜯기 (Enter)
+                  ⏩ 다음 팩 뜯기 <span class="desktop-only-hint">(Enter)</span>
                 </button>
               </div>
             </div>
@@ -5155,12 +5331,12 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
                       <img id="pack-fallback-logo" src="https://cdn.pullrates.com/ui/30th_logo.webp" alt="30th Celebration" class="pack-fallback-logo" />
                       <span class="pack-fallback-sub" id="pack-fallback-sub">M6a 확장팩 · 1팩 6장 올포일</span>
                     </div>
-                    <div class="pack-guarantee-tags" id="pack-guarantee-tags">
-                      <span>⚡ 피카츄 홀로 1장 확정</span>
-                      <span>🎨 YOSHIROTTEN 에너지 1장 확정</span>
-                    </div>
                   </div>
                   <div class="pack-crimp-bottom"></div>
+                </div>
+                <div class="pack-guarantee-tags" id="pack-guarantee-tags">
+                  <span>⚡ 피카츄 홀로 1장 확정</span>
+                  <span>🎨 YOSHIROTTEN 에너지 1장 확정</span>
                 </div>
               </div>
             </div>
@@ -5228,12 +5404,12 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
             </div>
           </section>
         </div>
-      </main>
+      </section>
 
       <!-- ====================================================================
            TAB: MY ALBUM — 지호 / 시온 나만의 앨범 (Pokéball leather binder)
            ==================================================================== -->
-      <main id="tab-album" class="tab-panel">
+      <section id="tab-album" class="tab-panel" role="tabpanel">
         <div class="official-sec-heading">
           <h2 class="en-wide-title">MY ALBUM</h2>
           <p class="ko-sec-sub">개봉하다 마음에 든 카드를 지호·시온 각자의 앨범에 보관하세요</p>
@@ -5333,12 +5509,12 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
             <div class="album-picker-grid" id="album-picker-grid"></div>
           </section>
         </div>
-      </main>
+      </section>
 
       <!-- ====================================================================
            TAB 2: GALLERY & BINDER (199 CARDS / 115 CARDS)
            ==================================================================== -->
-      <main id="tab-gallery" class="tab-panel">
+      <section id="tab-gallery" class="tab-panel" role="tabpanel">
         <div class="official-sec-heading">
           <h2 class="en-wide-title">CARD LIST</h2>
           <p class="ko-sec-sub" id="gallery-sec-sub">M6a / ME55 전 199종 카드 도감</p>
@@ -5376,19 +5552,19 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
               <option value="MISSING">미보유 카드만 보기</option>
             </select>
             <label class="preview-toggle-label">
-              <input type="checkbox" id="chk-reveal-unowned" checked />
+              <input type="checkbox" id="chk-reveal-unowned" />
               <span>미보유 카드도 컬러 아트워크 보기</span>
             </label>
           </div>
         </section>
 
         <section id="gallery-grid" class="gallery-grid"></section>
-      </main>
+      </section>
 
       <!-- ====================================================================
            TAB 3: PULL RATES TABLE & MONTE CARLO VERIFICATION LAB
            ==================================================================== -->
-      <main id="tab-analytics" class="tab-panel">
+      <section id="tab-analytics" class="tab-panel" role="tabpanel">
         <div class="official-sec-heading">
           <h2 class="en-wide-title">PULL RATES &amp; SIMULATION LAB</h2>
           <p class="ko-sec-sub">1카톤 고속깡·천장 도전 가상 시뮬레이션 및 1박스(20팩) 확정 봉입 확률표</p>
@@ -5505,6 +5681,7 @@ body[data-active-tab="analytics"] #expansion-selector-bar {
             <div id="montecarlo-output" class="montecarlo-output"></div>
           </section>
         </div>
+      </section>
       </main>
     </div>
 
@@ -25677,7 +25854,7 @@ const EXPANSION_LIST = [
     ui: {
       simSub: '원하는 개봉 모드를 선택하여 포켓몬 30주년 기념 확장팩을 오픈하세요',
       boxTitle: '1박스 (20팩) 개봉',
-      boxSub: '무제한 즉시 개봉 · 복각 2장 + SAR 1장 확정',
+      boxSub: '6시간마다 1박스 · 복각 2장 + SAR 1장 확정',
       singleTitle: '단품 1팩 뜯기',
       singleSub: '무제한 즉시 개봉 · 피카츄 + 에너지 확정',
       cartonTitle: '1카톤 (6박스=120팩) 고속깡',
@@ -25695,6 +25872,9 @@ const EXPANSION_LIST = [
       chase2Target: 'RGB',
       chase1Label: 'FUR (퓨처리스트 레어)',
       chase2Label: 'RGB (시크릿 레어)',
+      multiCartonDesc: '카톤 단위 봉입 카드인 <strong>FUR (뮤ex #158 / 뮤츠ex #157, 약 6박스당 1장)</strong>과 박스당 확정 봉입되는 <strong>SAR (6장+)</strong> 및 <strong>30년 역사 복각 (12장 확정)</strong> 결과를 즉시 확인합니다.',
+      multiChaseDesc: '포켓몬 30주년 확장팩 최고 희귀도인 <strong>RGB 뮤 (#R Red / #G Green / #B Blue)</strong> 또는 <strong>FUR 뮤ex/뮤츠ex</strong>가 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.',
+      mcVerifySub: '가챠 엔진(gachaEngine.js)이 실제로 박스당 피카츄 20장, 에너지 20장, 30년 복각 2장, SAR 1장을 100% 보장하고 FUR(~16.7%/박스), RGB(~0.9%/박스)에 수렴하는지 즉시 검증합니다.',
     },
     sidebarQuotas: [
       { label: 'PR (피카츄)', target: '/ 20', rarities: ['PR'] },
@@ -25746,7 +25926,7 @@ const EXPANSION_LIST = [
     ui: {
       simSub: '원하는 개봉 모드를 선택하여 MEGA 확장팩 「인페르노X」 (메가리자몽X ex · 빛나 SAR 수록)를 오픈하세요',
       boxTitle: '1박스 (30팩) 개봉',
-      boxSub: '무제한 즉시 개봉 · SR/SAR 1장+ · AR 3장 · RR 4장 확정',
+      boxSub: '6시간마다 1박스 · SR/SAR 1장+ · AR 3장 · RR 4장 확정',
       singleTitle: '단품 1팩 (5장) 뜯기',
       singleSub: '무제한 즉시 개봉 (₩1,500) · 메가리자몽X ex & 빛나 도전',
       cartonTitle: '1카톤 (12박스=360팩) 고속깡',
@@ -25764,6 +25944,9 @@ const EXPANSION_LIST = [
       chase2Target: 'm2-110',
       chase1Label: 'SAR (스페셜 아트 레어)',
       chase2Label: '메가리자몽X ex SAR (#110)',
+      multiCartonDesc: 'MEGA 확장팩 「인페르노X」 1카톤(12박스)을 즉시 개봉하여 <strong>메가리자몽X ex SAR(#110) · 빛나 SAR(#115)</strong> 및 박스당 확정 봉입되는 <strong>SR/SAR (12장+) · AR (36장) · RR (48장)</strong> 결과를 확인합니다.',
+      multiChaseDesc: 'MEGA 확장팩 「인페르노X」 최고의 하이라이트 카드인 <strong>메가리자몽X ex SAR (#110/080)</strong> 또는 <strong>SAR 6종</strong>이 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.',
+      mcVerifySub: '가챠 엔진(gachaEngine.js)이 실제로 1박스(30팩=150장) 기준 RR 4장, AR 3장, SR/SAR 1장+ 쿼터를 100% 보장하고 이론 확률에 수렴하는지 즉시 검증합니다.',
     },
     sidebarQuotas: [
       { label: 'C (커먼)', target: '/ 90', rarities: ['C'] },
@@ -25817,7 +26000,7 @@ const EXPANSION_LIST = [
     ui: {
       simSub: '원하는 개봉 모드를 선택하여 SV 확장팩 「블랙볼트」 (제크로무 ex BWR · SAR 수록)를 오픈하세요',
       boxTitle: '1박스 (20팩) 개봉',
-      boxSub: '무제한 즉시 개봉 · SR/SAR/BWR 1장+ · AR 3장 · RR 4장 확정',
+      boxSub: '6시간마다 1박스 · SR/SAR/BWR 1장+ · AR 3장 · RR 4장 확정',
       singleTitle: '단품 1팩 (7장) 뜯기',
       singleSub: '무제한 즉시 개봉 (₩2,000) · 제크로무 ex BWR & SAR 도전',
       cartonTitle: '1카톤 (12박스=240팩) 고속깡',
@@ -25835,6 +26018,9 @@ const EXPANSION_LIST = [
       chase2Target: 'BWR',
       chase1Label: 'SAR (스페셜 아트 레어)',
       chase2Label: 'BWR (블랙&화이트 레어)',
+      multiCartonDesc: '스칼렛&바이올렛 「블랙볼트」 1카톤(12박스=240팩)을 즉시 개봉하여 <strong>제크로무 ex BWR · SAR</strong> 및 박스당 확정 <strong>SR/SAR/BWR (12장+) · AR (36장) · RR (48장)</strong> 결과를 확인합니다.',
+      multiChaseDesc: '블랙볼트(SV11B) 최고 등급인 <strong>제크로무 ex BWR</strong> 또는 <strong>SAR</strong>이 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.',
+      mcVerifySub: '가챠 엔진(gachaEngine.js)이 실제로 1박스(20팩=140장) 기준 RR 4장, AR 3장, SR/SAR/BWR 1장+ 쿼터를 보장하고 이론 확률에 수렴하는지 즉시 검증합니다.',
     },
     sidebarQuotas: [
       { label: 'C (커먼)', target: '/ 80', rarities: ['C'] },
@@ -25888,7 +26074,7 @@ const EXPANSION_LIST = [
     ui: {
       simSub: '원하는 개봉 모드를 선택하여 SV 확장팩 「화이트플레어」 (레시라무 ex BWR · SAR 수록)를 오픈하세요',
       boxTitle: '1박스 (20팩) 개봉',
-      boxSub: '무제한 즉시 개봉 · SR/SAR/BWR 1장+ · AR 3장 · RR 4장 확정',
+      boxSub: '6시간마다 1박스 · SR/SAR/BWR 1장+ · AR 3장 · RR 4장 확정',
       singleTitle: '단품 1팩 (7장) 뜯기',
       singleSub: '무제한 즉시 개봉 (₩2,000) · 레시라무 ex BWR & SAR 도전',
       cartonTitle: '1카톤 (12박스=240팩) 고속깡',
@@ -25906,6 +26092,9 @@ const EXPANSION_LIST = [
       chase2Target: 'BWR',
       chase1Label: 'SAR (스페셜 아트 레어)',
       chase2Label: 'BWR (블랙&화이트 레어)',
+      multiCartonDesc: '스칼렛&바이올렛 「화이트플레어」 1카톤(12박스=240팩)을 즉시 개봉하여 <strong>레시라무 ex BWR · SAR</strong> 및 박스당 확정 <strong>SR/SAR/BWR (12장+) · AR (36장) · RR (48장)</strong> 결과를 확인합니다.',
+      multiChaseDesc: '화이트플레어(SV11W) 최고 등급인 <strong>레시라무 ex BWR</strong> 또는 <strong>SAR</strong>이 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.',
+      mcVerifySub: '가챠 엔진(gachaEngine.js)이 실제로 1박스(20팩=140장) 기준 RR 4장, AR 3장, SR/SAR/BWR 1장+ 쿼터를 보장하고 이론 확률에 수렴하는지 즉시 검증합니다.',
     },
     sidebarQuotas: [
       { label: 'C (커먼)', target: '/ 80', rarities: ['C'] },
@@ -25963,7 +26152,7 @@ const EXPANSION_LIST = [
     ui: {
       simSub: '개봉 모드를 선택하세요 · VMAX 클라이맥스 (S8b)',
       boxTitle: '1박스 (10팩) 개봉',
-      boxSub: '1팩 11장 무작위 · V/VMAX/V-UNION/SR/CSR/CHR 중 1장 확정',
+      boxSub: '6시간마다 1박스 · SR/CSR/UR 1장+ · CHR 3장+ 확정',
       singleTitle: '단품 1팩 (11장) 뜯기',
       singleSub: '1팩 11장 무작위 · V/VMAX/V-UNION/SR/CSR/CHR 중 1장 확정',
       cartonTitle: '1카톤 (20박스=200팩) 고속깡',
@@ -25981,6 +26170,9 @@ const EXPANSION_LIST = [
       chase2Target: 'UR',
       chase1Label: 'CSR (캐릭터 슈퍼 레어)',
       chase2Label: 'UR (울트라 레어)',
+      multiCartonDesc: '하이클래스팩 「VMAX 클라이맥스」 1카톤(20박스=200팩)을 즉시 개봉하여 <strong>피카츄 VMAX UR 등 황금 UR</strong> 및 <strong>CSR (33종) · CHR (23종) · SR (19종)</strong> 결과를 즉시 확인합니다.',
+      multiChaseDesc: 'VMAX 클라이맥스(S8b) 최고 등급인 <strong>황금 UR (4종)</strong> 또는 <strong>CSR (캐릭터 슈퍼 레어)</strong>이 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.',
+      mcVerifySub: '가챠 엔진(gachaEngine.js)이 실제로 1박스(10팩=110장) 기준 SR/CSR/UR 1장+ 및 슬롯11 CHR 3장+ 쿼터를 보장하고 이론 확률에 수렴하는지 즉시 검증합니다.',
     },
     sidebarQuotas: [
       { label: 'N (노말)', target: '무작위', rarities: ['N'] },
@@ -26283,30 +26475,186 @@ const INFERNO_PULL_RATES = [
   }
 ];
 const DELUXE7_PULL_RATES = [
-  { rarityCode: 'C', nameKo: '커먼 (C)', perPackRate: 4.0, perBoxExpected: 80.0, note: '팩당 4장 기본 슬롯' },
-  { rarityCode: 'U', nameKo: '언커먼 (U)', perPackRate: 1.55, perBoxExpected: 31.0, note: '팩당 1~2장 언커먼 슬롯' },
-  { rarityCode: 'R', nameKo: '레어 홀로 (R)', perPackRate: 0.35, perBoxExpected: 7.0, note: '박스당 약 7장' },
-  { rarityCode: 'RR', nameKo: '더블 레어 (RR · ex)', perPackRate: 0.2, perBoxExpected: 4.0, note: '박스당 4장 확정' },
-  { rarityCode: 'AR', nameKo: '아트 레어 (AR)', perPackRate: 0.15, perBoxExpected: 3.0, note: '박스당 3장 확정' },
-  { rarityCode: 'SR', nameKo: '슈퍼 레어 (SR)', perPackRate: 0.036, perBoxExpected: 0.72, note: '박스당 SR 이상 1장+ 확정' },
-  { rarityCode: 'SAR', nameKo: '스페셜 아트 레어 (SAR)', perPackRate: 0.015, perBoxExpected: 0.3, note: '약 3~4박스당 1장' },
-  { rarityCode: 'BWR', nameKo: '블랙&화이트 레어 (BWR)', perPackRate: 0.004, perBoxExpected: 0.08, note: '약 12박스(1카톤)당 1장' }
+  {
+    rarityCode: 'C',
+    nameKo: '커먼 (C)',
+    cardsInPool: 34,
+    perPackRate: 4.0,
+    perPackLabel: '팩당 4장 확정 (슬롯 1~4)',
+    perBoxExpected: 80.0,
+    perBoxLabel: '박스당 80장 확정',
+    guaranteeType: 'PACK_GUARANTEED',
+    description: '슬롯 1~4 커먼 기본 슬롯'
+  },
+  {
+    rarityCode: 'U',
+    nameKo: '언커먼 (U)',
+    cardsInPool: 30,
+    perPackRate: 1.55,
+    perPackLabel: '팩당 1~2장 (평균 1.55장)',
+    perBoxExpected: 31.0,
+    perBoxLabel: '박스당 약 31장',
+    guaranteeType: 'PACK_GUARANTEED',
+    description: '슬롯 5~6 언커먼 기본 슬롯'
+  },
+  {
+    rarityCode: 'R',
+    nameKo: '레어 홀로 (R)',
+    cardsInPool: 10,
+    perPackRate: 0.35,
+    perPackLabel: '약 35.0% (1 / 2.9팩)',
+    perBoxExpected: 7.0,
+    perBoxLabel: '박스당 약 7장',
+    guaranteeType: 'BOX_DISTRIBUTION',
+    description: '홀로그램 레어 (슬롯 6~7)'
+  },
+  {
+    rarityCode: 'RR',
+    nameKo: '더블 레어 (RR · ex)',
+    cardsInPool: 6,
+    perPackRate: 0.2,
+    perPackLabel: '20.0% (1 / 5팩)',
+    perBoxExpected: 4.0,
+    perBoxLabel: '박스당 4장 확정',
+    guaranteeType: 'BOX_GUARANTEED',
+    description: '포켓몬 ex 6종 (박스당 4장 확정)'
+  },
+  {
+    rarityCode: 'AR',
+    nameKo: '아트 레어 (AR)',
+    cardsInPool: 58,
+    perPackRate: 0.15,
+    perPackLabel: '15.0% (1 / 6.7팩)',
+    perBoxExpected: 3.0,
+    perBoxLabel: '박스당 3장 확정',
+    guaranteeType: 'BOX_GUARANTEED',
+    description: '풀아트 일러스트 AR (박스당 3장 확정)'
+  },
+  {
+    rarityCode: 'SR',
+    nameKo: '슈퍼 레어 (SR)',
+    cardsInPool: 6,
+    perPackRate: 0.036,
+    perPackLabel: '약 3.60% (1 / 27.8팩)',
+    perBoxExpected: 0.72,
+    perBoxLabel: '박스당 SR 이상 1장+ 확정 (SR ~72%)',
+    guaranteeType: 'BOX_GUARANTEED',
+    description: '풀아트 슈퍼 레어 (슬롯 7)'
+  },
+  {
+    rarityCode: 'SAR',
+    nameKo: '스페셜 아트 레어 (SAR)',
+    cardsInPool: 6,
+    perPackRate: 0.015,
+    perPackLabel: '약 1.50% (1 / 66.7팩)',
+    perBoxExpected: 0.3,
+    perBoxLabel: '약 3.3박스당 1장 (박스당 약 30%)',
+    guaranteeType: 'CARTON_CHASE',
+    description: '스페셜 아트 레어 6종 (슬롯 7)'
+  },
+  {
+    rarityCode: 'BWR',
+    nameKo: '블랙&화이트 레어 (BWR)',
+    cardsInPool: 1,
+    perPackRate: 0.004,
+    perPackLabel: '약 0.40% (1 / 250팩)',
+    perBoxExpected: 0.08,
+    perBoxLabel: '약 12.5박스(1카톤)당 1장 (박스당 약 8%)',
+    guaranteeType: 'CARTON_CHASE',
+    description: '최고 등급 블랙&화이트 레어'
+  }
 ];
 const HIGHCLASS11_PULL_RATES = [
-  { rarityCode: 'N', nameKo: '노말 (N)', perPackRate: 8.3, perBoxExpected: 83.0, note: '슬롯 1~7 확정 + 슬롯 8~9 (N/R/RR)' },
-  { rarityCode: 'RR', nameKo: '더블 레어 (RR · V)', perPackRate: 1.45, perBoxExpected: 14.5, note: '슬롯 8~9 + 슬롯 10 + 11번 힛 슬롯' },
-  { rarityCode: 'RRR', nameKo: '트리플 레어 (RRR · VMAX/V-UNION)', perPackRate: 0.60, perBoxExpected: 6.0, note: '슬롯 10 (RR/RRR/CHR) + 11번 힛 슬롯' },
-  { rarityCode: 'CHR', nameKo: '캐릭터 레어 (CHR)', perPackRate: 0.55, perBoxExpected: 5.5, note: '슬롯 10 (RR/RRR/CHR) + 11번 힛 슬롯' },
-  { rarityCode: 'SR', nameKo: '슈퍼 레어 (SR)', perPackRate: 0.035, perBoxExpected: 0.35, note: '11번 힛 슬롯 · 서포트/포켓몬 SR' },
-  { rarityCode: 'CSR', nameKo: '캐릭터 슈퍼 레어 (CSR)', perPackRate: 0.066, perBoxExpected: 0.66, note: '11번 힛 슬롯 · 박스당 CSR/SR/UR 1장+ 확정' },
-  { rarityCode: 'UR', nameKo: '울트라 레어 (UR)', perPackRate: 0.014, perBoxExpected: 0.14, note: '11번 힛 슬롯 · 황금 UR 최고 등급' }
+  {
+    rarityCode: 'N',
+    nameKo: '노말 (N)',
+    cardsInPool: 59,
+    perPackRate: 8.3,
+    perPackLabel: '팩당 평균 8.3장 (슬롯 1~9)',
+    perBoxExpected: 83.0,
+    perBoxLabel: '박스당 약 83장 (팩당 7~9장)',
+    guaranteeType: 'PACK_GUARANTEED',
+    description: '슬롯 1~7 확정 + 슬롯 8~9 (N/R/RR)'
+  },
+  {
+    rarityCode: 'RR',
+    nameKo: '더블 레어 (RR · V)',
+    cardsInPool: 24,
+    perPackRate: 1.45,
+    perPackLabel: '팩당 평균 1.45장',
+    perBoxExpected: 14.5,
+    perBoxLabel: '박스당 약 14~15장 (평균 14.5장)',
+    guaranteeType: 'BOX_DISTRIBUTION',
+    description: '슬롯 8~9 + 슬롯 10 + 11번 힛 슬롯'
+  },
+  {
+    rarityCode: 'RRR',
+    nameKo: '트리플 레어 (RRR · VMAX/V-UNION)',
+    cardsInPool: 14,
+    perPackRate: 0.60,
+    perPackLabel: '약 60.0% (팩당 0.60장)',
+    perBoxExpected: 6.0,
+    perBoxLabel: '박스당 약 6장 (평균 6.0장)',
+    guaranteeType: 'BOX_DISTRIBUTION',
+    description: '슬롯 10 (RR/RRR/CHR) + 11번 힛 슬롯'
+  },
+  {
+    rarityCode: 'CHR',
+    nameKo: '캐릭터 레어 (CHR)',
+    cardsInPool: 23,
+    perPackRate: 0.55,
+    perPackLabel: '약 55.0% (팩당 0.55장)',
+    perBoxExpected: 5.5,
+    perBoxLabel: '박스당 약 5~6장 (슬롯 11 3장 확정+)',
+    guaranteeType: 'BOX_GUARANTEED',
+    description: '슬롯 10 (RR/RRR/CHR) + 11번 힛 슬롯'
+  },
+  {
+    rarityCode: 'SR',
+    nameKo: '슈퍼 레어 (SR)',
+    cardsInPool: 19,
+    perPackRate: 0.035,
+    perPackLabel: '약 3.50% (1 / 28.6팩)',
+    perBoxExpected: 0.35,
+    perBoxLabel: '박스당 SR/CSR/UR 합산 1장+ 확정 (SR ~35%)',
+    guaranteeType: 'BOX_GUARANTEED',
+    description: '11번 힛 슬롯 · 서포트/포켓몬 SR'
+  },
+  {
+    rarityCode: 'CSR',
+    nameKo: '캐릭터 슈퍼 레어 (CSR)',
+    cardsInPool: 33,
+    perPackRate: 0.066,
+    perPackLabel: '약 6.60% (1 / 15.2팩)',
+    perBoxExpected: 0.66,
+    perBoxLabel: '박스당 약 0.66장 (15% 확률 추가 1장)',
+    guaranteeType: 'BOX_GUARANTEED',
+    description: '11번 힛 슬롯 · 박스당 CSR/SR/UR 1장+ 확정'
+  },
+  {
+    rarityCode: 'UR',
+    nameKo: '울트라 레어 (UR)',
+    cardsInPool: 4,
+    perPackRate: 0.014,
+    perPackLabel: '약 1.40% (1 / 71.4팩)',
+    perBoxExpected: 0.14,
+    perBoxLabel: '약 7박스당 1장 (박스당 약 14%)',
+    guaranteeType: 'CARTON_CHASE',
+    description: '11번 힛 슬롯 · 황금 UR 최고 등급'
+  }
 ];
 function getPullRatesForExpansion(expansionId = 'me55') {
   const cfg = getExpansionEntry(expansionId);
-  if (cfg.boxType === 'standard5') return INFERNO_PULL_RATES;
-  if (cfg.boxType === 'deluxe7') return DELUXE7_PULL_RATES;
-  if (cfg.boxType === 'highclass11') return HIGHCLASS11_PULL_RATES;
-  return OFFICIAL_PULL_RATES;
+  let base = OFFICIAL_PULL_RATES;
+  if (cfg.boxType === 'standard5') base = INFERNO_PULL_RATES;
+  else if (cfg.boxType === 'deluxe7') base = DELUXE7_PULL_RATES;
+  else if (cfg.boxType === 'highclass11') base = HIGHCLASS11_PULL_RATES;
+
+  if (!Array.isArray(cfg.cards) || cfg.cards.length === 0) return base;
+  return base.map((entry) => {
+    const exactCount = cfg.cards.filter((c) => c.rarityCode === entry.rarityCode).length;
+    return exactCount > 0 ? { ...entry, cardsInPool: exactCount } : entry;
+  });
 }
 
 let instanceCounter = 0;
@@ -28714,7 +29062,7 @@ const state = {
   galleryRarity: 'ALL',
   galleryOwned: 'ALL',
   gallerySearch: '',
-  revealUnownedArt: true
+  revealUnownedArt: false
 };
 
 function getSlotLabelsForExpansion(expId = getActiveExpansionId()) {
@@ -29196,6 +29544,32 @@ function renderExpansionSelector() {
   });
 }
 
+function getCardArtist(card) {
+  return (card?.artist || card?.illustrator || '').trim();
+}
+
+function updateMultiWorkspaceHeader(expCfg) {
+  const titleEl = document.getElementById('multi-title');
+  const descEl = document.getElementById('multi-desc');
+  if (state.simMode === 'carton') {
+    const totalPacks = expCfg.boxesPerCarton * expCfg.packsPerBox;
+    const totalCards = totalPacks * expCfg.cardsPerPack;
+    if (titleEl) {
+      titleEl.textContent = `🚛 [${expCfg.nameShortKo}] 1카톤 (${expCfg.boxesPerCarton}박스 = ${totalPacks.toLocaleString()}팩 = ${totalCards.toLocaleString()}장) 고속 개봉`;
+    }
+    if (descEl) {
+      descEl.innerHTML = expCfg.ui.multiCartonDesc || expCfg.ui.cartonSub;
+    }
+  } else if (state.simMode === 'chase') {
+    if (titleEl) {
+      titleEl.textContent = `${expCfg.icon} [${expCfg.nameShortKo}] ${expCfg.ui.chaseTitle}`;
+    }
+    if (descEl) {
+      descEl.innerHTML = expCfg.ui.multiChaseDesc || expCfg.ui.chaseSub;
+    }
+  }
+}
+
 function updateExpansionUI() {
   const expId = getActiveExpansionId();
   const exp = getExpansionEntry(expId);
@@ -29248,11 +29622,12 @@ function updateExpansionUI() {
   if (packEl) {
     packEl.classList.remove('is-inferno-pack', 'is-blackbolt-pack', 'is-whiteflare-pack', 'is-vmax-pack');
     if (exp.theme.packClass) packEl.classList.add(exp.theme.packClass);
+    packEl.setAttribute('aria-label', `${exp.nameKo} (${exp.code}) 스와이프하여 개봉`);
   }
   if (packArtImg) {
     packArtImg.style.display = 'block';
     packArtImg.src = exp.packArtUrl || exp.heroCardImg;
-    packArtImg.alt = exp.nameKo;
+    packArtImg.alt = `${exp.nameKo} (${exp.code}) 확장팩`;
   }
   if (packSub) packSub.textContent = exp.ui.packSub;
   if (packTags) {
@@ -29271,6 +29646,38 @@ function updateExpansionUI() {
   if (btnRunCarton) btnRunCarton.textContent = exp.ui.cartonBtn;
   if (btnRunFur) btnRunFur.textContent = exp.ui.chase1Btn;
   if (btnRunRgb) btnRunRgb.textContent = exp.ui.chase2Btn;
+
+  const binderTag = document.querySelector('.binder-Edition-tag');
+  if (binderTag) binderTag.textContent = `${exp.nameEn} · BINDER`;
+
+  const analyticsSub = document.querySelector('#tab-analytics .official-sec-heading .ko-sec-sub');
+  if (analyticsSub) {
+    analyticsSub.textContent = `${exp.nameShortKo} (${exp.code}) 1카톤(${exp.boxesPerCarton}박스) 고속깡·천장 도전 및 1박스(${exp.packsPerBox}팩) 확정 봉입 확률표`;
+  }
+  const analyticsCards = document.querySelectorAll('#tab-analytics .analytics-card');
+  if (analyticsCards[0]) {
+    const h2 = analyticsCards[0].querySelector('h2');
+    const sub = analyticsCards[0].querySelector('.section-sub');
+    if (h2) h2.textContent = `1박스(${exp.packsPerBox}팩) 기준 봉입 확률표 vs 내 실제 획득 통계`;
+    if (sub) {
+      sub.textContent = `${exp.nameShortKo} (${exp.code}) 1박스(${exp.packsPerBox}팩 = ${exp.packsPerBox * exp.cardsPerPack}장) 기준 봉입 확률 및 카톤(${exp.boxesPerCarton}박스) 기대치와 현재 세션의 실제 개봉 기록을 실시간 비교합니다.`;
+    }
+  }
+  if (analyticsCards[1]) {
+    const h2 = analyticsCards[1].querySelector('h2');
+    const sub = analyticsCards[1].querySelector('.section-sub');
+    if (h2) {
+      h2.textContent = `1,000박스 (${(1000 * exp.packsPerBox).toLocaleString()}팩 = ${(1000 * exp.packsPerBox * exp.cardsPerPack).toLocaleString()}장) 확률 엔진 정밀 검증`;
+    }
+    if (sub && exp.ui.mcVerifySub) {
+      sub.textContent = exp.ui.mcVerifySub;
+    }
+  }
+
+  if (state.simMode === 'carton' || state.simMode === 'chase') {
+    updateMultiWorkspaceHeader(exp);
+  }
+  initGalleryControls();
 }
 
 function switchExpansion(expansionId) {
@@ -29294,6 +29701,17 @@ function switchExpansion(expansionId) {
   renderBoxSidebar();
   renderPackStage();
   updateCooldownUI();
+
+  const expCfg = getExpansionConfig(normalized);
+  const multiResultsEl = document.getElementById('multi-results-container');
+  if (multiResultsEl) {
+    multiResultsEl.innerHTML = `<p class="empty-hint">위 버튼을 눌러 ${expCfg.nameShortKo} 카톤 개봉 또는 천장 시뮬레이션을 실행해 보세요!</p>`;
+  }
+  const mcOutputEl = document.getElementById('montecarlo-output');
+  if (mcOutputEl && state.activeTab !== 'analytics') {
+    mcOutputEl.innerHTML = '';
+  }
+
   if (state.activeTab === 'gallery') {
     initGalleryControls();
     renderGalleryGrid();
@@ -29303,9 +29721,8 @@ function switchExpansion(expansionId) {
     runMonteCarloUI();
   }
 
-  const expCfg = getExpansionConfig(normalized);
   showToast(
-    `${expCfg.emoji || '🎉'} <strong>${expCfg.shortNameKo || expCfg.nameKo}</strong> (${expCfg.packsPerBox}팩 · ${expCfg.cardsPerPack}장 · ${expCfg.totalCardsInSet}종)`
+    `${expCfg.icon || '🎉'} <strong>${expCfg.nameShortKo || expCfg.nameKo}</strong> (${expCfg.packsPerBox}팩 · ${expCfg.cardsPerPack}장 · ${expCfg.totalCardsInSet}종)`
   );
 }
 
@@ -29390,6 +29807,11 @@ function renderAlbumTab() {
   const cover = elById('album-binder-cover');
   cover.dataset.trainer = tid;
   cover.classList.toggle('show-real-photo', state.albumShowPhoto);
+  const binderTag = document.querySelector('.binder-Edition-tag');
+  if (binderTag) {
+    const activeExp = getExpansionEntry(getActiveExpansionId());
+    binderTag.textContent = `${activeExp.nameEn} · BINDER`;
+  }
   elById('album-cover-plate').textContent = `${tid === 'sion' ? '💧' : '⚡'} ${profile.albumTitle}`;
   const photo = elById('album-cover-photo');
   if (photo && !photo.getAttribute('src')) photo.src = ALBUM_COVER_PHOTO_URI;
@@ -29428,7 +29850,7 @@ function renderAlbumTab() {
           </div>
           <div class="binder-pocket-actions">
             <button type="button" class="btn-pocket-zoom">🔍 확대</button>
-            <button type="button" class="btn-album-remove" data-card-id="${card.id}">🗑️ 앨범에서 삭제</button>
+            <button type="button" class="btn-album-remove" data-card-id="${card.id}">🗑️ 삭제</button>
           </div>
         </div>`;
       bindImageFallback(slot.querySelector('img'), card);
@@ -29603,6 +30025,16 @@ function renderBoxSidebar() {
     trayLabelEl.textContent = `SELECT PACK IN BOX (${expCfg.packsPerBox} PACKS)`;
   }
 
+  // Exclude unflipped cards in activePack while in 'stack' mode so nothing is spoiled
+  const unrevealedCards =
+    state.packStage === 'stack' && state.activePack
+      ? state.activePack.cards.slice(state.stackMaxRevealed + 1)
+      : [];
+  const hiddenQuotaCounts = {};
+  unrevealedCards.forEach((c) => {
+    hiddenQuotaCounts[c.rarityCode] = (hiddenQuotaCounts[c.rarityCode] || 0) + 1;
+  });
+
   // Update quota labels and counters dynamically from registry
   const quotaEls = [
     ['q-label-1', 'q-pr'],
@@ -29618,7 +30050,10 @@ function renderBoxSidebar() {
     const valEl = document.getElementById(valId);
     if (lblEl) lblEl.textContent = q.label;
     if (valEl) {
-      const cnt = q.rarities.reduce((sum, r) => sum + (state.boxQuotaPulled[r] || 0), 0);
+      const cnt = q.rarities.reduce(
+        (sum, r) => sum + Math.max(0, (state.boxQuotaPulled[r] || 0) - (hiddenQuotaCounts[r] || 0)),
+        0
+      );
       valEl.textContent = `${cnt} ${q.target}`;
     }
   });
@@ -29648,9 +30083,17 @@ function renderBoxSidebar() {
 
     let hitBadgeHtml = `<span class="mini-pack-hit">미개봉</span>`;
     if (pack.opened) {
-      const hitCard = pack.cards[4]; // Slot 5 (index 4) is the hit slot in both M6a and M2
-      const rMeta = RARITY_META[hitCard.rarityCode] || RARITY_META.R;
-      hitBadgeHtml = `<span class="mini-pack-hit" style="background:${rMeta.color};color:#090d16;">${rMeta.badge}</span>`;
+      if (pack === state.activePack && state.packStage === 'stack') {
+        hitBadgeHtml = `<span class="mini-pack-hit">개봉 중</span>`;
+      } else {
+        const bestCard = pack.cards.reduce(
+          (best, c) => (getRarityRank(c.rarityCode) > getRarityRank(best.rarityCode) ? c : best),
+          pack.cards[0]
+        );
+        const bestCode = pack.highestRarity || bestCard?.rarityCode || 'R';
+        const rMeta = RARITY_META[bestCode] || RARITY_META.R;
+        hitBadgeHtml = `<span class="mini-pack-hit" style="background:${rMeta.color};color:#090d16;">${rMeta.badge}</span>`;
+      }
     }
 
     btn.innerHTML = `
@@ -29667,15 +30110,22 @@ function renderBoxSidebar() {
 function renderBoxHitsStrip() {
   const listEl = document.getElementById('box-hits-list');
   const countEl = document.getElementById('box-hits-count');
-  countEl.textContent = `${state.boxHits.length}장 획득`;
 
-  if (state.boxHits.length === 0) {
-    listEl.innerHTML = `<p class="empty-hint">팩을 개봉하면 주요 히트 카드(RR, AR, 30년 복각, SAR, FUR, RGB)가 여기에 모입니다.</p>`;
+  const unrevealedIds =
+    state.packStage === 'stack' && state.activePack
+      ? new Set(state.activePack.cards.slice(state.stackMaxRevealed + 1).map((c) => c.instanceId))
+      : new Set();
+  const visibleHits = state.boxHits.filter((c) => !unrevealedIds.has(c.instanceId));
+
+  countEl.textContent = `${visibleHits.length}장 획득`;
+
+  if (visibleHits.length === 0) {
+    listEl.innerHTML = `<p class="empty-hint">팩을 개봉하면 주요 히트 카드가 여기에 모입니다.</p>`;
     return;
   }
 
   listEl.innerHTML = '';
-  state.boxHits.forEach((card) => {
+  visibleHits.forEach((card) => {
     const rMeta = RARITY_META[card.rarityCode] || RARITY_META.RR;
     const item = document.createElement('div');
     item.className = 'mini-hit-card';
@@ -29812,6 +30262,8 @@ function renderPackStage() {
 
     // Card Metadata below active card
     const metaEl = document.getElementById('stack-active-meta');
+    const artist = getCardArtist(card);
+    const artistPart = artist ? ` · Illus. ${artist}` : '';
     metaEl.innerHTML = `
       <div>
         <span class="rarity-pill" style="background:${rMeta.color};font-size:12px;padding:3px 10px;">
@@ -29819,7 +30271,7 @@ function renderPackStage() {
         </span>
       </div>
       <h3>${card.nameKo}</h3>
-      <p>${card.nameEn} · ${card.displayNumber} · Illus. ${card.artist} · <strong style="color:#059669;">₩${(card.estPriceKRW || 1000).toLocaleString()}</strong></p>
+      <p>${card.nameEn} · ${card.displayNumber}${artistPart} · <strong style="color:#059669;">₩${(card.estPriceKRW || 1000).toLocaleString()}</strong></p>
     `;
 
     // Next card button text
@@ -29984,12 +30436,14 @@ function advanceStackCard(swipeDir = -1) {
         showJackpotToast(nextCard);
       }
 
+      renderBoxSidebar();
       renderPackStage();
     }, 180);
   } else {
     // Finished viewing last card -> transition to pack summary!
     playCardSlide();
     state.packStage = 'summary';
+    renderBoxSidebar();
     renderPackStage();
   }
 }
@@ -30005,6 +30459,7 @@ function skipToPackSummary() {
       showJackpotToast(hitCard);
     }
   }
+  renderBoxSidebar();
   renderPackStage();
 }
 
@@ -30051,11 +30506,14 @@ function openAllRemainingInBox() {
   state.currentBox.packs.forEach((pack) => {
     if (!pack.opened) {
       registerPulledPack(pack);
-      const hitCard = pack.cards[4];
+      const hitCard = pack.cards.reduce(
+        (best, c) => (getRarityRank(c.rarityCode) > getRarityRank(best.rarityCode) ? c : best),
+        pack.cards[0]
+      );
       if (
         hitCard &&
-        ['RGB', 'FUR', 'SAR', 'SR', 'CC'].includes(hitCard.rarityCode) &&
-        (!topHit || RARITY_META[hitCard.rarityCode].tier > RARITY_META[topHit.rarityCode].tier)
+        ['RGB', 'BWR', 'FUR', 'UR', 'CSR', 'SAR', 'SR', 'CC'].includes(hitCard.rarityCode) &&
+        (!topHit || getRarityRank(hitCard.rarityCode) > getRarityRank(topHit.rarityCode))
       ) {
         topHit = hitCard;
       }
@@ -30171,7 +30629,19 @@ function runChaseSimulation(targetRarity = 'RGB') {
 
 function renderMultiSimResults(data) {
   const container = document.getElementById('multi-results-container');
-  const topHits = data.highlights.filter((c) => ['RGB', 'BWR', 'FUR', 'UR', 'CSR', 'SAR', 'SR', 'CC', 'CHR', 'AR', 'RRR', 'RR'].includes(c.rarityCode));
+  const rawHits = data.highlights.filter((c) => ['RGB', 'BWR', 'FUR', 'UR', 'CSR', 'SAR', 'SR', 'CC', 'CHR', 'AR', 'RRR', 'RR'].includes(c.rarityCode));
+  const dedupMap = new Map();
+  rawHits.forEach((card) => {
+    const existing = dedupMap.get(card.id);
+    if (existing) {
+      existing.pulledCount += 1;
+    } else {
+      dedupMap.set(card.id, { ...card, pulledCount: 1 });
+    }
+  });
+  const topHits = Array.from(dedupMap.values())
+    .sort((a, b) => getRarityRank(b.rarityCode) - getRarityRank(a.rarityCode) || b.pulledCount - a.pulledCount)
+    .slice(0, 24);
   const expCfg = getExpansionEntry(getActiveExpansionId());
   const c = data.countsByRarity || {};
 
@@ -30200,13 +30670,13 @@ function renderMultiSimResults(data) {
       </div>
     </div>
     <h4 style="font-size:14px;font-weight:800;color:#334155;margin-bottom:14px;">
-      ✨ 주요 하이라이트 획득 카드 (클릭하여 3D 홀로그램 감상, 상위 ${Math.min(topHits.length, 36)}장 표시)
+      ✨ 주요 하이라이트 획득 카드 (중복 합산 · 상위 ${topHits.length}종 표시)
     </h4>
     <div class="gallery-grid" id="multi-highlights-grid"></div>
   `;
 
   const grid = container.querySelector('#multi-highlights-grid');
-  topHits.slice(0, 36).forEach((card) => {
+  topHits.forEach((card) => {
     const rMeta = RARITY_META[card.rarityCode] || RARITY_META.RR;
     const item = document.createElement('div');
     item.className = 'gallery-card-item';
@@ -30219,10 +30689,11 @@ function renderMultiSimResults(data) {
 
     const cap = document.createElement('div');
     cap.className = 'card-caption';
+    const countBadge = card.pulledCount > 1 ? ` · ×${card.pulledCount}` : '';
     cap.innerHTML = `
       <div class="card-caption-top">
         <span class="rarity-pill" style="background:${rMeta.color};">${rMeta.badge}</span>
-        <span class="card-caption-sub">${card.displayNumber}</span>
+        <span class="card-caption-sub">${card.displayNumber}${countBadge}</span>
       </div>
       <div class="card-caption-name">${card.nameKo}</div>
       <div class="card-caption-sub">₩${(card.estPriceKRW || 1000).toLocaleString()}</div>
@@ -30239,11 +30710,38 @@ function renderMultiSimResults(data) {
    ========================================================================== */
 function initGalleryControls() {
   const bar = document.getElementById('gallery-category-bar');
+  if (!bar) return;
   bar.innerHTML = '';
   const expCfg = getExpansionEntry(getActiveExpansionId());
-  const cats = expCfg.id === 'me55'
-    ? GALLERY_CATEGORIES.filter((c) => c.id !== 'super-rare')
-    : GALLERY_CATEGORIES.filter((c) => ['all', 'pokemon-ex', 'special-art', 'super-rare', 'trainer', 'energy'].includes(c.id));
+
+  let cats;
+  if (expCfg.id === 'me55') {
+    cats = GALLERY_CATEGORIES.filter((c) => c.id !== 'super-rare');
+  } else {
+    const presentCats = new Set(['all']);
+    expCfg.cards.forEach((c) => (c.categories || []).forEach((cat) => presentCats.add(cat)));
+    const labelOverrides = {
+      all: {
+        labelKo: `전체 보기 (${expCfg.totalCardsInSet}종)`,
+        desc: `${expCfg.nameShortKo} (${expCfg.code}) 전 ${expCfg.totalCardsInSet}종 카드 도감`
+      },
+      'pokemon-ex': {
+        labelKo: expCfg.id === 'vmax_climax' ? '포켓몬 V / VMAX (RR · RRR)' : '포켓몬 ex (RR)',
+        desc: expCfg.id === 'vmax_climax' ? 'V / VMAX / V-UNION (RR · RRR)' : '더블 레어(RR) 포켓몬 ex 카드'
+      },
+      'special-art': {
+        labelKo: expCfg.id === 'vmax_climax' ? '캐릭터·스페셜 (CHR · CSR · UR)' : '스페셜 아트 (AR · SAR)',
+        desc: expCfg.id === 'vmax_climax' ? '캐릭터 레어(CHR) · 캐릭터 슈퍼 레어(CSR) · 울트라 레어(UR)' : '풀아트 일러스트 AR 및 스페셜 아트 레어 SAR / BWR'
+      },
+      'super-rare': {
+        labelKo: '슈퍼 레어 (SR)',
+        desc: `${expCfg.nameShortKo} 슈퍼 레어 (SR)`
+      }
+    };
+    cats = GALLERY_CATEGORIES
+      .filter((c) => ['all', 'pokemon-ex', 'special-art', 'super-rare'].includes(c.id) && presentCats.has(c.id))
+      .map((c) => (labelOverrides[c.id] ? { ...c, ...labelOverrides[c.id] } : c));
+  }
 
   if (!cats.some((c) => c.id === state.galleryCategory)) {
     state.galleryCategory = 'all';
@@ -30263,7 +30761,44 @@ function initGalleryControls() {
   });
 
   const activeCat = cats.find((c) => c.id === state.galleryCategory);
-  document.getElementById('gallery-category-desc').textContent = activeCat ? activeCat.desc : '';
+  const descEl = document.getElementById('gallery-category-desc');
+  if (descEl) descEl.textContent = activeCat ? activeCat.desc : '';
+
+  // Dynamically rebuild #gallery-rarity-filter options from active expansion's actual rarities
+  const raritySelect = document.getElementById('gallery-rarity-filter');
+  if (raritySelect) {
+    const countsByRarity = new Map();
+    expCfg.cards.forEach((card) => {
+      countsByRarity.set(card.rarityCode, (countsByRarity.get(card.rarityCode) || 0) + 1);
+    });
+    const sortedRarities = Array.from(countsByRarity.keys()).sort(
+      (a, b) => getRarityRank(b) - getRarityRank(a)
+    );
+    if (state.galleryRarity !== 'ALL' && !countsByRarity.has(state.galleryRarity)) {
+      state.galleryRarity = 'ALL';
+    }
+    raritySelect.innerHTML = [
+      `<option value="ALL">모든 레어도 (All Rarities · ${expCfg.totalCardsInSet}종)</option>`,
+      ...sortedRarities.map((code) => {
+        const meta = RARITY_META[code] || { badge: code, nameKo: code };
+        return `<option value="${code}">${meta.badge} · ${meta.nameKo} (${countsByRarity.get(code)}종)</option>`;
+      })
+    ].join('');
+    raritySelect.value = state.galleryRarity;
+
+    const albumPickerSelect = document.getElementById('album-picker-rarity');
+    if (albumPickerSelect) {
+      const prevAlbumRarity = albumPickerSelect.value || 'ALL';
+      albumPickerSelect.innerHTML = [
+        `<option value="ALL">모든 레어도</option>`,
+        ...sortedRarities.map((code) => {
+          const meta = RARITY_META[code] || { badge: code, nameKo: code };
+          return `<option value="${code}">${meta.badge} · ${meta.nameKo}</option>`;
+        })
+      ].join('');
+      albumPickerSelect.value = sortedRarities.includes(prevAlbumRarity) ? prevAlbumRarity : 'ALL';
+    }
+  }
 }
 
 function renderGalleryGrid() {
@@ -30311,13 +30846,15 @@ function renderGalleryGrid() {
 
     const cap = document.createElement('div');
     cap.className = 'card-caption';
+    const artist = getCardArtist(card);
+    const priceText = `₩${(card.estPriceKRW || 1000).toLocaleString()}`;
     cap.innerHTML = `
       <div class="card-caption-top">
         <span class="rarity-pill" style="background:${rMeta.color};">${rMeta.badge}</span>
         <span class="card-caption-sub">${card.displayNumber}</span>
       </div>
       <div class="card-caption-name">${card.nameKo}</div>
-      <div class="card-caption-sub">${card.artist} · ₩${(card.estPriceKRW || 1000).toLocaleString()}</div>
+      <div class="card-caption-sub">${artist ? `${artist} · ${priceText}` : priceText}</div>
     `;
 
     item.appendChild(cardEl);
@@ -30466,8 +31003,26 @@ function openCardModal(card) {
     getTrainerOpenedCardIds(modalTrainerId).includes(card.id) ||
     isCardInAlbum(card.id, modalTrainerId);
 
-  const cardExp = getExpansionEntry(card.expansionId || (card.set === 'M2' ? 'm2' : 'me55'));
+  const inferredExpId =
+    card.expansionId ||
+    (card.set === 'M2'
+      ? 'm2'
+      : card.set === 'SV11B'
+      ? 'blackbolt'
+      : card.set === 'SV11W'
+      ? 'whiteflare'
+      : card.set === 'S8b'
+      ? 'vmax_climax'
+      : 'me55');
+  const cardExp = getExpansionEntry(inferredExpId);
   const setBadgeLabel = `${cardExp.icon} ${cardExp.nameKo} (${cardExp.code})`;
+  const artist = getCardArtist(card);
+  const artistBoxHtml = artist
+    ? `<div class="modal-meta-box">
+        <span>일러스트레이터</span>
+        <strong>🎨 ${artist}</strong>
+      </div>`
+    : '';
 
   details.innerHTML = `
     <div>
@@ -30480,10 +31035,7 @@ function openCardModal(card) {
     </div>
 
     <div class="modal-meta-list">
-      <div class="modal-meta-box">
-        <span>일러스트레이터</span>
-        <strong>🎨 ${card.artist}</strong>
-      </div>
+      ${artistBoxHtml}
       <div class="modal-meta-box">
         <span>봉입 확률 / 기준</span>
         <strong style="color:#0284c7;">${rMeta.pullNote}</strong>
@@ -30586,37 +31138,13 @@ function setSimMode(mode) {
     renderBoxSidebar();
   } else if (mode === 'carton') {
     if (wsMulti) wsMulti.style.display = 'block';
-    const isM2 = getActiveExpansionId() === 'm2';
-    const titleEl = document.getElementById('multi-title');
-    const descEl = document.getElementById('multi-desc');
-    if (titleEl) {
-      titleEl.textContent = isM2
-        ? '🚛 [인페르노X] 1카톤 (12박스 = 360팩 = 1,800장) 고속 개봉'
-        : '🚛 1카톤 (6박스 = 120팩 = 720장) 고속 개봉';
-    }
-    if (descEl) {
-      descEl.innerHTML = isM2
-        ? 'MEGA 확장팩 「인페르노X」 1카톤(12박스)을 즉시 개봉하여 <strong>메가리자몽X ex SAR(#110) · 빛나 SAR(#115)</strong> 및 박스당 확정 봉입되는 <strong>SR/SAR (12장+) · AR (36장) · RR (48장)</strong> 결과를 확인합니다.'
-        : '카톤 단위 봉입 카드인 <strong>FUR (뮤ex #158 / 뮤츠ex #157, 약 6박스당 1장)</strong>과 박스당 확정 봉입되는 <strong>SAR (6장+)</strong> 및 <strong>30년 역사 복각 (12장 확정)</strong> 결과를 즉시 확인합니다.';
-    }
+    updateMultiWorkspaceHeader(getExpansionEntry(getActiveExpansionId()));
     if (btnRunCarton) btnRunCarton.style.display = 'inline-flex';
     if (btnRunFur) btnRunFur.style.display = 'inline-flex';
     if (btnRunRgb) btnRunRgb.style.display = 'none';
   } else if (mode === 'chase') {
     if (wsMulti) wsMulti.style.display = 'block';
-    const isM2 = getActiveExpansionId() === 'm2';
-    const titleEl = document.getElementById('multi-title');
-    const descEl = document.getElementById('multi-desc');
-    if (titleEl) {
-      titleEl.textContent = isM2
-        ? '🔥 [인페르노X] 메가리자몽X ex SAR (#110) 천장 도전'
-        : '🌈 히든 시크릿 RGB 뮤 (마스터 카톤 100~120박스당 1장) 천장 도전';
-    }
-    if (descEl) {
-      descEl.innerHTML = isM2
-        ? 'MEGA 확장팩 「인페르노X」 최고의 하이라이트 카드인 <strong>메가리자몽X ex SAR (#110/080)</strong> 또는 <strong>SAR 6종</strong>이 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.'
-        : '포켓몬 30주년 확장팩 최고 희귀도인 <strong>RGB 뮤 (#R Red / #G Green / #B Blue)</strong>가 출현할 때까지 박스를 연속 개봉하며 몇 박스와 얼마의 비용이 들었는지 시뮬레이션합니다.';
-    }
+    updateMultiWorkspaceHeader(getExpansionEntry(getActiveExpansionId()));
     if (btnRunCarton) btnRunCarton.style.display = 'none';
     if (btnRunFur) btnRunFur.style.display = 'inline-flex';
     if (btnRunRgb) btnRunRgb.style.display = 'inline-flex';
